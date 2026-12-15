@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Booking — FocusRent</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="index.html" class="brand-logo">FOCUSRENT</a>
+      <button type="button" class="menu-toggle" id="menuToggle" aria-expanded="false">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="catalog.html">Catalog</a></li>
+        <li><a href="booking.html" class="active">Booking</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="terms.html">Terms &amp; Conditions</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="page-section">
+    <div class="container">
+      <h1 class="section-heading">Equipment Reservation Form</h1>
+      <p class="section-lead">Complete your rental details below. All fields are checked before your reservation request is confirmed.</p>
+
+      <div class="form-card">
+        <form id="bookingForm" novalidate>
+          <!-- 1. Text Input -->
+          <div class="form-group">
+            <label for="fullName" class="form-label">Full Name</label>
+            <input type="text" id="fullName" name="fullName" class="form-control" placeholder="e.g., Daniel Santoso">
+            <div class="error-msg" id="fullNameError"></div>
+          </div>
+
+          <!-- 2. Telephone Input -->
+          <div class="form-group">
+            <label for="phoneNumber" class="form-label">Phone Number (8–15 digits)</label>
+            <input type="tel" id="phoneNumber" name="phoneNumber" class="form-control" placeholder="e.g., 081234567890">
+            <div class="error-msg" id="phoneError"></div>
+          </div>
+
+          <!-- 3. Select Dropdown -->
+          <div class="form-group">
+            <label for="equipmentChoice" class="form-label">Equipment Choice</label>
+            <select id="equipmentChoice" name="equipmentChoice" class="form-control">
+              <option value="">-- Select camera or lens package --</option>
+              <option value="ARRI Alexa Mini LF">ARRI Alexa Mini LF</option>
+              <option value="Sony FX9 Full-Frame">Sony FX9 Full-Frame</option>
+              <option value="Atlas Orion 2x Anamorphic Set">Atlas Orion 2x Anamorphic Set</option>
+              <option value="Cooke Panchro/i Classic Set">Cooke Panchro/i Classic Set</option>
+            </select>
+            <div class="error-msg" id="equipmentError"></div>
+          </div>
+
+          <!-- 4. Date Input -->
+          <div class="form-group">
+            <label for="rentalDate" class="form-label">Rental Start Date</label>
+            <input type="date" id="rentalDate" name="rentalDate" class="form-control">
+            <div class="error-msg" id="dateError"></div>
+          </div>
+
+          <!-- 5. Number Input -->
+          <div class="form-group">
+            <label for="rentalDuration" class="form-label">Rental Duration (Days, 1–30)</label>
+            <input type="number" id="rentalDuration" name="rentalDuration" class="form-control" min="1" max="30" placeholder="e.g., 3">
+            <div class="error-msg" id="durationError"></div>
+          </div>
+
+          <!-- 6. Checkbox Input -->
+          <div class="checkbox-row">
+            <input type="checkbox" id="termsAgree" name="termsAgree">
+            <label for="termsAgree" class="spec-line">
+              I agree to the <a href="terms.html" class="badge-tag">Terms &amp; Conditions</a> including identity checks, 24-hour policy, and damage liability.
+            </label>
+          </div>
+          <div class="error-msg" id="termsError"></div>
+
+          <button type="submit" class="btn-primary">Submit Reservation</button>
+        </form>
+
+        <div id="bookingSuccess" class="success-banner hidden-box" aria-live="polite"></div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <div>FocusRent Cinema Rentals</div>
+      <div>
+        <a href="about.html">About Us</a> | <a href="terms.html">Terms &amp; Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
